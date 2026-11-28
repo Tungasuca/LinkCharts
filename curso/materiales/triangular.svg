@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e11"/>
+      <stop offset="1" stop-color="#0e1319"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1600" height="4" fill="#2962ff"/>
+
+  <text x="70" y="92" font-size="42" font-weight="700" fill="#f2f3f5">Arbitraje triangular</text>
+  <text x="70" y="130" font-size="20" fill="#9aa1ac">USD → BTC → ETH → SOL → BTC → USD · tres patas, tres comisiones, un solo instante</text>
+
+  <!-- nodes -->
+  <g>
+    <rect x="670" y="195" width="260" height="110" rx="16" fill="#12161c" stroke="#f7931a"/>
+    <text x="694" y="234" font-size="20" font-weight="700" fill="#f7931a">BTC</text>
+    <text x="694" y="262" font-size="18" fill="#f2f3f5">60.729,75</text>
+    <text x="694" y="286" font-size="14" fill="#9aa1ac">USD · 15m</text>
+
+    <rect x="340" y="565" width="260" height="110" rx="16" fill="#12161c" stroke="#627eea"/>
+    <text x="364" y="604" font-size="20" font-weight="700" fill="#8ea0ff">ETH</text>
+    <text x="364" y="632" font-size="18" fill="#f2f3f5">1.696,52</text>
+    <text x="364" y="656" font-size="14" fill="#9aa1ac">USD · 15m</text>
+
+    <rect x="1000" y="565" width="260" height="110" rx="16" fill="#12161c" stroke="#14f195"/>
+    <text x="1024" y="604" font-size="20" font-weight="700" fill="#14f195">SOL</text>
+    <text x="1024" y="632" font-size="18" fill="#f2f3f5">71,07</text>
+    <text x="1024" y="656" font-size="14" fill="#9aa1ac">USD · 15m</text>
+  </g>
+
+  <!-- edges -->
+  <g stroke="#5b6472" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <line x1="740" y1="305" x2="575" y2="550"/>
+    <line x1="600" y1="675" x2="990" y2="675"/>
+    <line x1="1075" y1="550" x2="905" y2="305"/>
+  </g>
+  <g font-size="17" fill="#c9ced6">
+    <text x="600" y="430" text-anchor="end">35,797 ETH/BTC</text>
+    <text x="795" y="712" text-anchor="middle">23,871 SOL/ETH</text>
+    <text x="1015" y="430">0,0011702 BTC/SOL</text>
+  </g>
+
+  <!-- formula panel -->
+  <rect x="520" y="735" width="560" height="110" rx="14" fill="#12161c" stroke="#2a2f3a"/>
+  <text x="552" y="776" font-size="19" font-family="'DejaVu Sans Mono', monospace" fill="#f2f3f5">35,797 × 23,871 × 0,0011702 = 1,000</text>
+  <text x="552" y="808" font-size="15" fill="#9aa1ac">Con BTC/ETH a 36,10: 1,00846 − 0,30 % fees − 0,15 % slippage ≈ +0,39 % neto</text>
+
+  <text x="70" y="880" font-size="15" fill="#5b6472">LinkCharts · Curso Bots de trading y arbitraje · precios de las capturas del 26/11/2026 00:42</text>
+</svg>

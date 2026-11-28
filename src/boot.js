@@ -19,3 +19,6 @@ try {
 } catch { /* server unreachable: start from whatever the browser has */ }
 
 await import("./app.js");
+
+// Chat de LinkBot: precios, watchlist y capturas PNG (necesita el puente que define app.js).
+await import("./bot.js").catch((e) => console.error("LinkBot:", e));

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e11"/>
+      <stop offset="1" stop-color="#0e1319"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2962ff"/>
+      <stop offset="1" stop-color="#22ab94"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2962ff"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#f23645"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1600" height="4" fill="url(#accent)"/>
+
+  <text x="70" y="92" font-size="42" font-weight="700" fill="#f2f3f5">Ciclo de vida de una orden</text>
+  <text x="70" y="130" font-size="20" fill="#9aa1ac">La orden no es un booleano: es una máquina de estados con un caso “no sé”</text>
+
+  <!-- row 1 -->
+  <g>
+    <rect x="80" y="250" width="240" height="110" rx="14" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="102" y="284" font-size="14" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">01</text>
+    <text x="102" y="320" font-size="24" font-weight="600" fill="#f2f3f5">Creada</text>
+    <text x="102" y="344" font-size="15" fill="#9aa1ac">validada localmente</text>
+
+    <rect x="380" y="250" width="240" height="110" rx="14" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="402" y="284" font-size="14" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">02</text>
+    <text x="402" y="320" font-size="24" font-weight="600" fill="#f2f3f5">Enviada</text>
+    <text x="402" y="344" font-size="15" fill="#9aa1ac">esperando respuesta</text>
+
+    <rect x="680" y="250" width="240" height="110" rx="14" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="702" y="284" font-size="14" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">03</text>
+    <text x="702" y="320" font-size="24" font-weight="600" fill="#f2f3f5">Aceptada</text>
+    <text x="702" y="344" font-size="15" fill="#9aa1ac">viva en el libro</text>
+
+    <rect x="980" y="250" width="240" height="110" rx="14" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="1002" y="284" font-size="14" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">04</text>
+    <text x="1002" y="320" font-size="24" font-weight="600" fill="#f2f3f5">Parcial</text>
+    <text x="1002" y="344" font-size="15" fill="#9aa1ac">ejecutó una parte</text>
+
+    <rect x="1280" y="250" width="240" height="110" rx="14" fill="#12161c" stroke="#22ab94"/>
+    <text x="1302" y="284" font-size="14" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">05</text>
+    <text x="1302" y="320" font-size="24" font-weight="600" fill="#22ab94">Ejecutada</text>
+    <text x="1302" y="344" font-size="15" fill="#9aa1ac">posición abierta</text>
+
+    <!-- row 2 -->
+    <rect x="680" y="500" width="240" height="110" rx="14" fill="#12161c" stroke="#f23645"/>
+    <text x="702" y="534" font-size="14" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">A</text>
+    <text x="702" y="570" font-size="24" font-weight="600" fill="#f23645">Rechazada</text>
+    <text x="702" y="594" font-size="15" fill="#9aa1ac">el venue no la aceptó</text>
+
+    <rect x="980" y="500" width="240" height="110" rx="14" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="1002" y="534" font-size="14" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">B</text>
+    <text x="1002" y="570" font-size="24" font-weight="600" fill="#f2f3f5">Cancelada</text>
+    <text x="1002" y="594" font-size="15" fill="#9aa1ac">decisión del bot</text>
+  </g>
+
+  <!-- arrows row1 -->
+  <g stroke="#5b6472" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="320" y1="305" x2="372" y2="305"/>
+    <line x1="620" y1="305" x2="672" y2="305"/>
+    <line x1="920" y1="305" x2="972" y2="305"/>
+    <line x1="1220" y1="305" x2="1272" y2="305"/>
+    <line x1="800" y1="360" x2="800" y2="492"/>
+    <line x1="1100" y1="360" x2="1100" y2="492"/>
+  </g>
+  <text x="786" y="430" font-size="14" fill="#5b6472" text-anchor="end">rechazo</text>
+  <text x="1086" y="430" font-size="14" fill="#5b6472" text-anchor="end">cancelación</text>
+
+  <!-- no sé panel -->
+  <rect x="420" y="680" width="900" height="120" rx="14" fill="#0f1520" stroke="#2962ff" stroke-dasharray="8 6"/>
+  <text x="452" y="722" font-size="22" font-weight="600" fill="#6f8dff">El estado que no es un estado: “no sé”</text>
+  <text x="452" y="754" font-size="16" fill="#c9ced6">Se envió y no llegó respuesta. Si el bot reenvía a ciegas, puede duplicar la orden.</text>
+  <text x="452" y="780" font-size="16" fill="#9aa1ac">Antes de reintentar: consultar por <tspan font-family="'DejaVu Sans Mono', monospace" fill="#6f8dff">clientOrderId</tspan>. Misma clave = no se duplica.</text>
+  <line x1="500" y1="360" x2="500" y2="680" stroke="#2962ff" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#arrowAccent)"/>
+  <text x="514" y="650" font-size="14" fill="#6f8dff">timeout</text>
+
+  <text x="70" y="860" font-size="15" fill="#5b6472">LinkCharts · Curso Bots de trading y arbitraje · material propio</text>
+</svg>

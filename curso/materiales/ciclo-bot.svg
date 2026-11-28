@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Inter, 'DejaVu Sans', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0e11"/>
+      <stop offset="1" stop-color="#0e1319"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2962ff"/>
+      <stop offset="1" stop-color="#22ab94"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6472"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2962ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1600" height="4" fill="url(#accent)"/>
+
+  <text x="70" y="92" font-size="42" font-weight="700" fill="#f2f3f5">Ciclo de vida de un bot</text>
+  <text x="70" y="130" font-size="20" fill="#9aa1ac">Cuatro capas que deciden, ejecutan y registran — sin una persona apretando el botón en cada operación</text>
+
+  <!-- main row -->
+  <g>
+    <!-- 01 Datos -->
+    <rect x="60" y="330" width="256" height="140" rx="16" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="84" y="366" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">01</text>
+    <text x="84" y="406" font-size="26" font-weight="600" fill="#f2f3f5">Datos</text>
+    <text x="84" y="436" font-size="16" fill="#9aa1ac">precios, velas, hora</text>
+
+    <!-- 02 Señal -->
+    <rect x="366" y="330" width="256" height="140" rx="16" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="390" y="366" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">02</text>
+    <text x="390" y="406" font-size="26" font-weight="600" fill="#f2f3f5">Señal</text>
+    <text x="390" y="436" font-size="16" fill="#9aa1ac">regla explícita</text>
+
+    <!-- 03 Riesgo -->
+    <rect x="672" y="330" width="256" height="140" rx="16" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="696" y="366" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">03</text>
+    <text x="696" y="406" font-size="26" font-weight="600" fill="#f2f3f5">Riesgo</text>
+    <text x="696" y="436" font-size="16" fill="#9aa1ac">tamaño, límites, stop</text>
+
+    <!-- 04 Ejecución -->
+    <rect x="978" y="330" width="256" height="140" rx="16" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="1002" y="366" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">04</text>
+    <text x="1002" y="406" font-size="26" font-weight="600" fill="#f2f3f5">Ejecución</text>
+    <text x="1002" y="436" font-size="16" fill="#9aa1ac">orden, estado, reintento</text>
+
+    <!-- 05 Registro -->
+    <rect x="1284" y="330" width="256" height="140" rx="16" fill="#12161c" stroke="#2a2f3a"/>
+    <text x="1308" y="366" font-size="15" font-family="'DejaVu Sans Mono', monospace" fill="#5b6472">05</text>
+    <text x="1308" y="406" font-size="26" font-weight="600" fill="#f2f3f5">Registro</text>
+    <text x="1308" y="436" font-size="16" fill="#9aa1ac">log, métricas, alertas</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#5b6472" stroke-width="2" marker-end="url(#arrow)">
+    <line x1="320" y1="400" x2="358" y2="400"/>
+    <line x1="626" y1="400" x2="664" y2="400"/>
+    <line x1="932" y1="400" x2="970" y2="400"/>
+    <line x1="1238" y1="400" x2="1276" y2="400"/>
+  </g>
+
+  <!-- feedback loop: registro -> señal -->
+  <path d="M1412 470 L1412 600 L800 600 L800 482" fill="none" stroke="#2962ff" stroke-width="2.5" stroke-dasharray="8 7" marker-end="url(#arrowAccent)"/>
+  <rect x="1000" y="578" width="300" height="34" rx="8" fill="#0b0e11"/>
+  <text x="1150" y="602" font-size="16" fill="#6f8dff" text-anchor="middle">ajuste de parámetros (semanal)</text>
+
+  <!-- retry self-loop -->
+  <path d="M1106 330 C1106 268, 1180 268, 1180 330" fill="none" stroke="#22ab94" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="1143" y="252" font-size="15" fill="#22ab94" text-anchor="middle">reintento / cancelación</text>
+
+  <!-- bottom chips -->
+  <g font-size="17" fill="#c9ced6">
+    <rect x="60" y="700" width="470" height="58" rx="14" fill="#12161c" stroke="#2a2f3a"/>
+    <circle cx="90" cy="729" r="4" fill="#f23645"/>
+    <text x="108" y="735">No interpreta noticias: aplica una regla.</text>
+
+    <rect x="556" y="700" width="510" height="58" rx="14" fill="#12161c" stroke="#2a2f3a"/>
+    <circle cx="586" cy="729" r="4" fill="#f0b90b"/>
+    <text x="604" y="735">El humano define capital, límites y apagado.</text>
+
+    <rect x="1092" y="700" width="448" height="58" rx="14" fill="#12161c" stroke="#2a2f3a"/>
+    <circle cx="1122" cy="729" r="4" fill="#22ab94"/>
+    <text x="1140" y="735">Sin monitoreo, no hay bot en producción.</text>
+  </g>
+
+  <text x="70" y="852" font-size="15" fill="#5b6472">LinkCharts · Curso Bots de trading y arbitraje · material propio</text>
+</svg>

@@ -598,3 +598,55 @@ renderSidebar();
 setLayout(state.layout);
 setInterval(loadQuotes, 15000);
 setInterval(() => slots.forEach((s) => s.refresh()), 10000);
+
+// ---------------- puente para LinkBot (src/bot.js) ----------------
+// El chat vive en su propio módulo, así que le exponemos sólo lo que necesita del estado real.
+window.LinkCharts = {
+  version: "1.3.0+bot",
+  /** Símbolo/intervalo/tema de la pestaña de gráfico activa. */
+  state() {
+    const a = active();
+    return { symbol: a?.symbol || null, interval: a?.interval || null, type: a?.type || null, layout: state.layout, theme: currentTheme().id };
+  },
+  /** Todas las watchlists con sus símbolos (la activa viene marcada). */
+  lists() {
+    return watchlists.lists.map((l) => ({
+      id: l.id, name: l.name, active: l.id === watchlists.activeId,
+      symbols: l.items.filter((i) => i.t === "sym").map((i) => i.s),
+    }));
+  },
+  activeList() {
+    const l = watchlists.active;
+    return { name: l.name, symbols: l.items.filter((i) => i.t === "sym").map((i) => i.s) };
+  },
+  addSymbols(syms) { if (syms?.length) watchlists.addSymbols(syms); },
+  removeSymbol(sym) {
+    const l = watchlists.active;
+    const before = l.items.length;
+    l.items = l.items.filter((i) => !(i.t === "sym" && i.s === sym));
+    if (l.items.length === before) return false;
+    watchlists.save(); watchlists.renderRows(); bus.emit("watch-symbols");
+    return true;
+  },
+  /** Abre un símbolo (y opcionalmente un intervalo) en el gráfico activo. */
+  open(sym, interval) {
+    if (!sym) return;
+    selectSymbol(sym);
+    if (interval && active().interval !== interval) active().setInterval(interval);
+  },
+  quotes() { return state.quotes; },
+  /** Último cierre del gráfico activo (coincide con la leyenda de la app). */
+  lastClose() {
+    const c = active()?.view.candles;
+    return c && c.length ? c[c.length - 1].close : null;
+  },
+  /** Indicadores del gráfico activo, con su etiqueta corta (SMA 50, RSI 14…). */
+  studies() { return (active()?.studies || []).map((s) => shortLabel(s.type, s.params)).filter(Boolean); },
+  meta() { return active()?.meta || null; },
+  source() { return active()?.source || null; },
+  candles() { return active()?.view.candles.length || 0; },
+  loading() { return active()?.loadingEl.hidden === false; },
+  slotEl() { return active()?.el || null; },
+  /** Contenedor con los canvas del gráfico (precio + indicadores) para la captura. */
+  canvasHost() { return active()?.el.querySelector(".charts") || null; },
+};

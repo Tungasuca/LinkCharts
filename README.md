@@ -11,6 +11,17 @@ No account or API key is needed to start. It uses free data out of the box, and 
 
 > Charts are rendered with [TradingView Lightweight Charts™](https://github.com/tradingview/lightweight-charts) (Apache-2.0). LinkCharts is not affiliated with TradingView.
 
+## Changes in this fork
+
+This is a fork of [Mehal45/LinkCharts](https://github.com/Mehal45/LinkCharts) (MIT). The original charting app is kept, with these additions:
+
+- **Server-side risk & execution engine** on the local REST API: risk configuration, ATR-based position sizing, market/limit orders with commission, slippage and OCO exits, tick-driven fills, trade history and account metrics (win rate, drawdown, profit factor). State lives at the top level of `data/userdata.json` (`riskConfig`, `engine`, `tradeHistory`) and is mirrored into the UI's paper account.
+- **Bot tooling**: `tools/linkcharts-client.mjs` and `tools/api-check.mjs` (`npm run check:api`, `npm run check:api:trade`). See `docs/PROMPT-AGENTE-BOT.md` for the integration prompt for an external bot.
+- **LinkBot chat and PNG captures** (`src/bot.js`, `src/bot.css`, endpoints under `/api/bot/`).
+- **Course material** in `curso/` and the phased engine spec in `Prompt_changes.md`.
+
+The server still binds to `127.0.0.1` only. No real orders are placed: this is paper trading.
+
 ## Installation
 
 ### Windows: download the installer (easiest)
@@ -235,12 +246,16 @@ Everything you set up is saved automatically to **`data/userdata.json`** on your
 | `screener.mjs` · `screener-sources.mjs` · `src/screener.js` | Screener: market routing, NSE/Nasdaq sources with Yahoo price history, and the UI |
 | `src/themes.js` | Theme definitions (UI variables + chart palette) and the theme picker |
 | `src/watchlists.js` · `src/alerts.js` · `src/trading.js` · `src/replay.js` · `src/details.js` · `src/settings.js` | Panels |
+| `src/bot.js` · `src/bot.css` | LinkBot chat and PNG capture UI |
+| `tools/linkcharts-client.mjs` · `tools/api-check.mjs` | Bot HTTP client and API connectivity/contract checker (`npm run check:api`) |
+| `docs/PROMPT-AGENTE-BOT.md` · `Prompt_changes.md` | Bot integration prompt and phased engine specification |
+| `curso/` | Video course program, storyboard, scripts and materials |
 
 ## Disclaimer & limits
 
 - **Free data:** Yahoo is unofficial and may be delayed, so it's for personal use only; don't publish its data.
 - **Broker logins:** Zerodha and Fyers end every login daily. For Zerodha click **Log in with Zerodha** in ⚙ each day; for Fyers paste a fresh access token.
-- **Paper trading isn't realistic execution:** no fees, slippage or margin. Your data (watchlists, alerts, drawings, trades) is stored in this browser.
+- **Paper trading has no margin model.** The UI keeps its simple simulator; the API execution engine charges commission and slippage and reports net P&L. Watchlists, alerts, drawings, trades and engine state are saved on your PC and mirrored to `data/userdata.json`.
 - **Not investment advice.** This is an educational tool. Market data may be delayed or wrong, and nothing here is a recommendation to buy or sell.
 
 ## License

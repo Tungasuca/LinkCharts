@@ -22,6 +22,8 @@ This is a fork of [Mehal45/LinkCharts](https://github.com/Mehal45/LinkCharts) (M
 
 The server still binds to `127.0.0.1` only. No real orders are placed: this is paper trading.
 
+See the full [API endpoints](#api-endpoints) table at the end of this README.
+
 ## Installation
 
 ### Windows: download the installer (easiest)

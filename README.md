@@ -261,3 +261,38 @@ Everything you set up is saved automatically to **`data/userdata.json`** on your
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## API endpoints
+
+All endpoints are local at `http://localhost:5174` (change with `LINKCHARTS_PORT`, or the first numeric CLI argument). Responses are JSON (`{ "error": "..." }` on failure), except `GET /api/bot/captura`, which streams a PNG.
+
+| Method | Endpoint | Query / body | Description |
+|---|---|---|---|
+| GET | `/api/chart` | `symbol`, `interval` (`1m`, `5m`, `15m`, `30m`, `60m`, `1d`, `1wk`, `1mo`) | Candles, meta, source and fallback errors |
+| GET | `/api/quotes` | `symbols=AAPL,MSFT` (max 80) | Snapshot quote per symbol |
+| GET | `/api/search` | `q` | Symbol search |
+| GET | `/api/screener/meta` | — | Markets, exchanges, currencies, sectors |
+| POST | `/api/screener` | Screener filters / sort body | Run a stock screen |
+| GET | `/api/perf` | `symbols=AAPL,MSFT` | Performance rows |
+| GET | `/api/indicators/atr` | `symbol`, `interval=1d`, `period=14` | Latest ATR value |
+| GET | `/api/userdata` | — | Full saved data (`items`, `riskConfig`, `engine`, `tradeHistory`) |
+| POST | `/api/userdata` | `{ items, savedAt }` | Save browser items; preserves engine sections |
+| GET | `/api/providers` | — | Provider config (keys masked) |
+| POST | `/api/routing` | `{ market: providerId \| "auto" }` | Set market → data-source routing |
+| POST | `/api/providers/:id` | Provider fields | Save provider keys (`id` is lowercase) |
+| POST | `/api/providers/:id/test` | — | Test a saved provider key |
+| DELETE | `/api/providers/:id` | — | Remove a provider config and reset its routes |
+| GET | `/api/providers/:id/login` | — | Broker login URL (e.g. Zerodha) |
+| GET | `/api/providers/:id/callback` | `request_token`, `status` | Broker callback; saves the session and returns HTML |
+| GET | `/api/risk/config` | — | Current risk settings |
+| PUT | `/api/risk/config` | `defaultRiskPercent`, `commissionPercent`, `slippagePercent`, `accountBalance` | Patch risk settings |
+| GET | `/api/account/metrics` | `currency` | Metrics: win rate, profit factor, drawdown, net P&L |
+| POST | `/api/risk/calculate-position` | `symbol`, `entryPrice`, `stopLossPrice`, `riskPercent?`, `accountBalance?` | Position size with risk and fees |
+| GET | `/api/trading/state` | — | Open orders, positions, cash and equity |
+| POST | `/api/trading/order` | `symbol`, `side`, `type`, `quantity`, `entryPrice`, `stopLossPrice?`, `takeProfitPrice?` | Place a paper order (OCO exits) |
+| POST | `/api/trading/tick` | `symbol`, `price`, `high?`, `low?`, `time?` | Feed a price tick; fills triggered orders |
+| GET | `/api/bot/capturas` | — | Capture index (last 40 PNG records) |
+| POST | `/api/bot/captura` | `dataUrl` PNG, `folder?`, `symbol?`, `interval?`, `title?`, `price?` | Save a screenshot and log it |
+| GET | `/api/bot/captura` | `file=relative.png` | Serve a saved PNG |
+
+Valid intervals for `/api/chart` and `/api/indicators/atr` are `1m`, `5m`, `15m`, `30m`, `60m`, `1d`, `1wk`, `1mo`. A ready-to-use client and contract checker live in `tools/` (`npm run check:api`, `npm run check:api:trade`).

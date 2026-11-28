@@ -4,3 +4,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 dist/
+
+# Archivos locales de trabajo
+.tmp/
+session-ses_dea0.md
+ultima_ses.sh
+ultino.sh
